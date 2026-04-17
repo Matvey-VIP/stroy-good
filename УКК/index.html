@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СтройПортал | Современное строительство</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="main-layout">
+    
+    <!-- ЛЕВЫЙ САЙДБАР -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <a href="index.html">🏗️ <span>Строительная</span>      компания</a>
+        </div>
+        
+        <nav class="menu">
+            <div class="menu-item">
+                <div class="menu-header" data-target="facades-sub">
+                    <span>🏠 Фасады</span>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                <div class="submenu" id="facades-sub">
+                    <a href="#facades-types" class="submenu-item">Виды фасадов</a>
+                    <a href="#facades-materials" class="submenu-item">Материалы</a>
+                    <a href="#facades-tech" class="submenu-item">Технология монтажа</a>
+                    <a href="#facades-tips" class="submenu-item">Советы</a>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-header" data-target="roofs-sub">
+                    <span>🏠 Крыши</span>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                <div class="submenu" id="roofs-sub">
+                    <a href="#roofs-types" class="submenu-item">Виды кровли</a>
+                    <a href="#roofs-materials" class="submenu-item">Материалы</a>
+                    <a href="#roofs-pie" class="submenu-item">Кровельный пирог</a>
+                    <a href="#roofs-elements" class="submenu-item">Доп. элементы</a>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-header" data-target="electric-sub">
+                    <span>⚡ Электрика</span>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                <div class="submenu" id="electric-sub">
+                    <a href="#electric-types" class="submenu-item">Виды проводки</a>
+                    <a href="#electric-cables" class="submenu-item">Выбор кабеля</a>
+                    <a href="#electric-safety" class="submenu-item">Безопасность</a>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-header" data-target="foundation-sub">
+                    <span>🏗️ Фундамент</span>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                <div class="submenu" id="foundation-sub">
+                    <a href="#foundation-types" class="submenu-item">Типы фундаментов</a>
+                    <a href="#foundation-choice" class="submenu-item">Как выбрать</a>
+                    <a href="#foundation-steps" class="submenu-item">Этапы устройства</a>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-header" data-target="fences-sub">
+                    <span>🔒 Заборы / Навесы</span>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                <div class="submenu" id="fences-sub">
+                    <a href="#fences-types" class="submenu-item">Виды заборов</a>
+                    <a href="#awnings-types" class="submenu-item">Виды навесов</a>
+                    <a href="#fences-materials" class="submenu-item">Материалы</a>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-header" data-target="equipment-sub">
+                    <span>🚜 Спецтехника</span>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                <div class="submenu" id="equipment-sub">
+                    <a href="#equipment-earth" class="submenu-item">Землеройная техника</a>
+                    <a href="#equipment-cargo" class="submenu-item">Грузовая техника</a>
+                    <a href="#equipment-features" class="submenu-item">Особенности</a>
+                </div>
+            </div>
+            
+            <div class="menu-item">
+                <div class="menu-header" data-target="plumbing-sub">
+                    <span>🚰 Сантехника</span>
+                    <span class="menu-arrow">▼</span>
+                </div>
+                <div class="submenu" id="plumbing-sub">
+                    <a href="#plumbing-water" class="submenu-item">Водоснабжение</a>
+                    <a href="#plumbing-sewer" class="submenu-item">Канализация</a>
+                    <a href="#plumbing-heating" class="submenu-item">Отопление</a>
+                </div>
+            </div>
+        </nav>
+    </aside>
+    
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="content">
+        
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Энциклопедия строительства</h1>
+                <p>Профессиональные решения, проверенные технологии, качественные материалы для вашего дома</p>
+            </div>
+        </div>
+        
+        <!-- ========== ФАСАДЫ ========== -->
+        <div class="section-block" id="facades-types">
+            <h2>🏠 Виды фасадов</h2>
+            <div class="grid-2">
+    <div class="info-card">
+        <div class="card-icon"></div>
+        <img src="https://kraskidoski.ru/upload/iblock/6f4/yyt7vx4kh4c8t0lhi07ot0tf0ggatr9l.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+        <h4>Вентилируемый фасад</h4>
+        <p>Зазор между утеплителем и облицовкой обеспечивает циркуляцию воздуха</p>
+    </div>
+     <div class="info-card">
+        <div class="card-icon"></div>
+        <img src="https://valles.ru/upload/medialibrary/329/3299d52eabc2070c8c2c0b84f2708912.jpg" alt="Мокрый фасад" style="width: 285px; height: auto;">
+        <h4>Мокрый фасад</h4>
+        <p>Утепление с последующим оштукатуриванием и покраской.</p>
+    </div>
+    <div class="info-card">
+        <div class="card-icon"></div>
+        <img src="https://ir.ozone.ru/s3/multimedia-1-4/6998799172.jpg" alt="Блок хаус" style="width: 285px; height: auto;">
+        <h4>Блок хаус</h4>
+        <p>Монтируют на обрешётку, закрепляя панели снизу вверх после чего обрабатывают.</p>
+    </div>
+            </div>
+        </div>
+        
+        <div class="section-block" id="facades-materials">
+            <h2>🧱 Материалы для фасадов</h2>
+            <div class="grid-2">
+    <div class="info-card">
+        <div class="card-icon"></div>
+        <img src="https://static.tildacdn.com/tild3562-6239-4666-b737-383664623665/iScreen_Shoter_-_202.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+        <h4>Миниральная вата</h4>
+        <p>Негорючий, паропроницаемый материал</p>
+    </div>            
+    <div class="info-card">
+        <div class="card-icon"></div>
+        <img src="https://www.zavod-spk.ru/assets/images/resources/503/at-00941.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+        <h4>Пенополистирол</h4>
+        <p>Легкий, недорогой материал</p>
+    </div>    
+    <div class="info-card">
+        <div class="card-icon"></div>
+        <img src="https://ir.ozone.ru/s3/multimedia-1-1/w1200/6963495697.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+        <h4>Декоативная штукатурка</h4>
+        <p>Короед, барашек, мозаичная</p>
+    </div>    
+    <div class="info-card">
+        <div class="card-icon"></div>
+        <img src="https://avatars.mds.yandex.net/i?id=bfa34bf68db14eef4598b98a4062e4de_l-9145401-images-thumbs&n=13" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+        <h4>Клинкерная плитка</h4>
+        <p>Имитация кирпичной кладки</p>
+        </div>            
+    </div>
+</div>
+        
+ <div class="section-block" id="facades-tech">
+    <h2>🔧 Технология монтажа фасада</h2>
+    <div class="schema-container">
+        <h3 class="schema-title">📐 Пошаговая схема монтажа</h3>
+        <div class="schema-steps">
+            <div class="schema-step">
+                <div class="step-marker">
+                    <div class="step-number">1</div>
+                    <div class="step-connector"></div>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🧹</div>
+                    <h4>Подготовка стены</h4>
+                    <p>Очистка от пыли, грязи, старой краски. Грунтовка для улучшения адгезии</p>
+                    <div class="step-tag">Очистка + грунтовка</div>
+                </div>
+            </div>
+            <div class="schema-step">
+                <div class="step-marker">
+                    <div class="step-number">2</div>
+                    <div class="step-connector"></div>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">📏</div>
+                    <h4>Монтаж стартового профиля</h4>
+                    <p>Установка цокольного профиля по лазерному уровню — основа для всего фасада</p>
+                    <div class="step-tag">Разметка + профиль</div>
+                </div>
+            </div>
+            <div class="schema-step">
+                <div class="step-marker">
+                    <div class="step-number">3</div>
+                    <div class="step-connector"></div>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🧱</div>
+                    <h4>Крепление утеплителя</h4>
+                    <p>Фиксация плит на специальный клей + тарельчатые дюбеля (5-6 шт/м²)</p>
+                    <div class="step-tag">Клей + дюбеля</div>
+                </div>
+            </div>
+            <div class="schema-step">
+                <div class="step-marker">
+                    <div class="step-number">4</div>
+                    <div class="step-connector"></div>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🕸️</div>
+                    <h4>Армирование стеклосеткой</h4>
+                    <p>Втапливание щелочестойкой сетки в клеевой слой для прочности</p>
+                    <div class="step-tag">Сетка + клей</div>
+                </div>
+            </div>
+            <div class="schema-step">
+                <div class="step-marker">
+                    <div class="step-number">5</div>
+                    <div class="step-connector"></div>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🎨</div>
+                    <h4>Декоративная штукатурка</h4>
+                    <p>Нанесение финишного слоя фактурной штукатурки ("короед", "барашек")</p>
+                    <div class="step-tag">Фактурный слой</div>
+                </div>
+            </div>
+            <div class="schema-step">
+                <div class="step-marker">
+                    <div class="step-number">6</div>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🖌️</div>
+                    <h4>Окраска фасада</h4>
+                    <p>Покрытие специальной фасадной краской в 2 слоя для защиты от влаги и УФ-лучей</p>
+                    <div class="step-tag">Финишная покраска</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        
+        <!-- ========== КРЫШИ ========== -->
+        <div class="section-block" id="roofs-types">
+            <h2>🏠 Виды кровли</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-mpic/7052428/2a000001954ccf9a5a6b41929d669f832eae/orig" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Кровля из металлочерепицы</h4>
+                    <p>стойкость к коррозии благодаря цинковому и полимерному покрытиям</p>
+                </div> 
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://www.tn.ru/upload/img/shinglas/photo-optima-3.webp" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Мягкая кровля</h4>
+                    <p>Подходит для сложных форм крыш</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://www.grandline.ru/image/data/gallery/profnastil/c21r/Фото%20компании%20Таткровстрой%20tat_krov_Kr_PN%20С21R_Satin%208017_snejok%20GL_Figurn%20kon%20endova_02.JPG" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Профнастил</h4>
+                    <p>Экономичный вариант</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-mpic/7519991/img_id4073917628367117118.jpeg/orig" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Фальцевая черепица</h4>
+                    <p>Фальцевая кровля не горит и считается экологичным материалом.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-block" id="roofs-materials">
+            <h2>📦 Материалы для кровли</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-mpic/12631449/2a00000191eabb28745506b13b0b8d183c65/orig" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Металлочерепица</h4>
+                    <p>Сталь с полимерным покрытием, толщина 0.45-0.55 мм</p>
+                </div>
+                                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://surgut.domostroy.shop/upload/iblock/87d/3s2cegowy5afqfn72bwj7g7q5e3av88a.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Ондулин</h4>
+                    <p>Битумный материал, легкий, простой монтаж</p>
+                </div>
+                                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/i?id=ea338621d308cc31a77d5b87f9823c0c-5351585-images-thumbs&ref=rim&n=33&w=300&h=200" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Фальцевая черепица</h4>
+                    <p>Экологичная, требует усиленной стропильной системы</p>
+                </div>    
+            </div>
+        </div>
+        
+        <div class="section-block" id="roofs-pie">
+    <h2>🏗️ Кровельный пирог</h2>
+    <div class="schema-container">
+        <h3 class="schema-title">📐 Устройство кровельного пирога</h3>
+        <div class="schema-steps">
+            <div class="schema-step"><div class="step-marker"><div class="step-number">1</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">🪵</div><h4>Стропильная система</h4><p>Несущий каркас крыши из деревянных балок</p><div class="step-tag">Основа</div></div></div>
+            <div class="schema-step"><div class="step-marker"><div class="step-number">2</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">💨</div><h4>Пароизоляция</h4><p>Защита утеплителя от паров из помещения</p><div class="step-tag">Защита</div></div></div>
+            <div class="schema-step"><div class="step-marker"><div class="step-number">3</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">🧱</div><h4>Утеплитель</h4><p>Теплоизоляция толщиной 150-200 мм</p><div class="step-tag">Тепло</div></div></div>
+            <div class="schema-step"><div class="step-marker"><div class="step-number">4</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">💧</div><h4>Гидро-ветрозащита</h4><p>Защита от влаги и ветра</p><div class="step-tag">Ветрозащита</div></div></div>
+            <div class="schema-step"><div class="step-marker"><div class="step-number">5</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">📏</div><h4>Контробрешетка</h4><p>Создает вентиляционный зазор</p><div class="step-tag">Вентиляция</div></div></div>
+            <div class="schema-step"><div class="step-marker"><div class="step-number">6</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">🔨</div><h4>Обрешетка</h4><p>Основа под кровельный материал</p><div class="step-tag">Основание</div></div></div>
+            <div class="schema-step"><div class="step-marker"><div class="step-number">7</div></div><div class="step-card"><div class="step-icon">🏠</div><h4>Кровельное покрытие</h4><p>Финишный слой (металлочерепица, профнастил и т.д.)</p><div class="step-tag">Финиш</div></div></div>
+        </div>
+    </div>
+</div>
+        
+        <div class="section-block" id="roofs-elements">
+            <h2>🔧 Дополнительные элементы</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://www.factum.ru/upload/editor/1e0/1e076fae0b263d0960c4b1462db21a4e.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Снегозадержатели</h4>
+                    <p>Предотвращают лавинообразный сход снега</p>
+                </div>  
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://csk-rus.ru/assets/templates/img/vod_sistem3.png" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Водосточная система</h4>
+                    <p>Отводит дождевую и талую воду</p>
+                </div>  
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://weboworld.com/pictures/place-full/27/24.10.16.17.21-1729079460.4005-45546365.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Коньковые планки</h4>
+                    <p>Защищают от попадания влаги</p>
+                </div>  
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://www.stroyportal.ru/media/cache/nis_images/1542/706610259-b11778c12c5afff62ce3ce47d6c11381_image_large.jpeg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Мансардные окна</h4>
+                    <p>Обеспечивают освещение и вентиляцию</p>
+                </div>  
+            </div>
+        </div>
+        
+        <!-- ========== ЭЛЕКТРИКА ========== -->
+        <div class="section-block" id="electric-types">
+            <h2>⚡ Виды электропроводки</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://energo-esco.ru/upload/resize_cache/iblock/ff8/1130_450_1/ff8b9565da027089b9b94213bd2774b6.png" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Скрытая проводка</h4>
+                    <p>Прокладывается в стенах, безопасна</p>
+                </div> 
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://skadi-stroy.ru/images/elektroprovodka.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Открытая проводка</h4>
+                    <p>В кабель-каналах, удобна для ремонта</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://74.мкэлектро.рф/images/virtuemart/product/provod-dekorativnyy-vintaj-3h4-pesochnoe-zoloto-20-m--2.webp" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Ретро-проводка</h4>
+                    <p>Винтажный стиль на керамических изоляторах</p>
+                </div>  
+            </div>
+        </div>
+        
+        <div class="section-block" id="electric-cables">
+            <h2>📏 Выбор кабеля и автоматики</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/i?id=75ca1e119df688d00818e870f180ec43_l-5858870-images-thumbs&n=13" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>ВВГ-нг-LS</h4>
+                    <p>Негорючий кабель с пониженным дымообразованием</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://promdorstroy.ru/wp-content/uploads/2025/02/screenshot_6.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Сечение кабеля</h4>
+                    <p>Освещение: 1.5 мм², розетки: 2.5 мм²</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/i?id=86643ae05af9156a4f00ca89c73a4b00ad14f48d-10504219-images-thumbs&n=13" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>УЗО</h4>
+                    <p>Защита от поражения током</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-block" id="electric-safety">
+            <h2>⚠️ Правила безопасности</h2>
+            <div class="warning-box">
+                <h4>Важно!</h4>
+                <p>Работы выполняются при отключенном напряжении. Все соединения — в распаечных коробках</p>
+            </div>
+        </div>
+        
+        <!-- ========== ФУНДАМЕНТ ========== -->
+        <div class="section-block" id="foundation-types">
+            <h2>🏗️ Типы фундаментов</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://skstroiproekt.ru/wp-content/uploads/2023/06/funda-vid-2-1.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Ленточный</h4>
+                    <p>Для тяжелых домов</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://astana.proekt-bani.ru/uploads/services/plitnyj-fundament.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Плитный</h4>
+                    <p>Монолитная плита для сложных грунтов</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://nbuilder.ru/wp-content/uploads/1-8.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Свайный</h4>
+                    <p>Для слабых грунтов</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://www.rift.ru/wp-content/uploads/2025/06/db2492e231f97a2fbb7b755691de6520-1.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Ростверный</h4>
+                    <p>Ростверковый фундамент применяют в малоэтажном строительстве — особенно на сложных грунтах, неровном рельефе или в условиях высокого уровня грунтовых вод.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-block" id="foundation-choice">
+            <h2>📋 Как выбрать тип фундамента</h2>
+            <div class="schema-grid">
+                <div class="schema-card"><div class="schema-card-icon">📏</div><h4>Ленточный</h4><p>Для тяжелых домов, проходит под всеми несущими стенами</p></div>
+                <div class="schema-card"><div class="schema-card-icon">⬜</div><h4>Плитный</h4><p>Монолитная плита для сложных грунтов</p></div>
+                <div class="schema-card"><div class="schema-card-icon">🔩</div><h4>Свайный</h4><p>Для слабых грунтов и высокого УГВ</p></div>
+                <div class="schema-card"><div class="schema-card-icon">⚪</div><h4>Столбчатый</h4><p>Для легких построек (бани, веранды)</p></div>
+            </div>
+        </div>
+        
+        <div class="section-block" id="foundation-steps">
+            <h2>🔧 Этапы устройства фундамента</h2>
+            <div class="schema-container">
+                <h3 class="schema-title">📐 Пошаговая схема строительства</h3>
+                <div class="schema-steps">
+                    <div class="schema-step"><div class="step-marker"><div class="step-number">1</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">📐</div><h4>Разметка</h4><p>Разметка участка под фундамент</p><div class="step-tag">Планировка</div></div></div>
+                    <div class="schema-step"><div class="step-marker"><div class="step-number">2</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">🚜</div><h4>Земляные работы</h4><p>Рытье котлована или траншей</p><div class="step-tag">Копка</div></div></div>
+                    <div class="schema-step"><div class="step-marker"><div class="step-number">3</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">⛱️</div><h4>Подушка</h4><p>Устройство песчано-гравийной подушки</p><div class="step-tag">Основание</div></div></div>
+                    <div class="schema-step"><div class="step-marker"><div class="step-number">4</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">🪵</div><h4>Опалубка</h4><p>Установка опалубки для заливки бетона</p><div class="step-tag">Форма</div></div></div>
+                    <div class="schema-step"><div class="step-marker"><div class="step-number">5</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">🔗</div><h4>Армирование</h4><p>Монтаж арматурного каркаса</p><div class="step-tag">Арматура</div></div></div>
+                    <div class="schema-step"><div class="step-marker"><div class="step-number">6</div><div class="step-connector"></div></div><div class="step-card"><div class="step-icon">🧱</div><h4>Заливка бетона</h4><p>Заливка бетоном марки М300 и выше</p><div class="step-tag">Бетон</div></div></div>
+                    <div class="schema-step"><div class="step-marker"><div class="step-number">7</div></div><div class="step-card"><div class="step-icon">💧</div><h4>Гидроизоляция</h4><p>Защита от влаги и утепление</p><div class="step-tag">Защита</div></div></div>
+                </div>
+            </div>
+        </div>
+
+        
+        <!-- ========== ЗАБОРЫ / НАВЕСЫ ========== -->
+        <div class="section-block" id="fences-types">
+            <h2>🔒 Виды заборов</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://znaet.petrovich.ru/assets/image/article_image/stekloplastikovyy-shifer/02.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Из профнастила</h4>
+                    <p>Практичный, долговечный</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://cs1.livemaster.ru/storage/4c/fe/e6922d26440084fc57b52e78caci--dacha-i-sad-kovanye-zabory-vorota-kalitki.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Кованые</h4>
+                    <p>Эстетичные, дорогие</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://cache3.youla.io/files/images/720_720_out/5d/4b/5d4bfa22a380b667be67bf55.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Деревянные</h4>
+                    <p>Экологичные, требуют обработки</p>
+                </div>               
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://www.sovtstroy.ru/f/services/2020/10/_5f771fe5ed7523.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Кирпичные</h4>
+                    <p>Капитальные, надежные</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-block" id="awnings-types">
+            <h2>🌤️ Виды навесов</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-mpic/5303146/img_id603650929716387839.jpeg/orig" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Для автомобиля</h4>
+                    <p>Защита от осадков и ультрафиолета</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-mpic/6364476/2a00000190956b9b6167c0434c1331f3f6ed/orig" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Над крыльцом</h4>
+                    <p>Козырьки, защита входа</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://i.siteapi.org/i2pOVuo0YEs_aK7DP7xDoNbTxCQ=/0x0:1200x800/s2.siteapi.org/095a57e775e641a/img/mmn9vly7jjkogwoskg044w8wg8kwgk" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Для террасы</h4>
+                    <p>Комфортная зона отдыха</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://ir.ozone.ru/s3/multimedia-1-u/w1200/7571952354.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Для бассейна</h4>
+                    <p>Защита воды от загрязнений</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-block" id="fences-materials">
+            <h2>📦 Материалы для навесов</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://ir.ozone.ru/s3/multimedia-q/6065443742.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Поликарбонат</h4>
+                    <p>Легкий, гибкий, пропускает свет</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://img.promportal.su/foto/good_fotos/53864/538645396/profnastil-ocinkovanniy-0-45h1100h6000-rossiya-s20_foto_largest.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Металлопрофиль</h4>
+                    <p>Прочный, долговечный</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-mpic/931379/img_id1730570585606054373.jpeg/orig" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Мягкая черепица</h4>
+                    <p>Эстетична, для сложных форм</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========== СПЕЦТЕХНИКА ========== -->
+        <div class="section-block" id="equipment-earth">
+            <h2>🚜 Землеройная техника</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-autoru-vos/2094572/9fe0f6550de68b7a2946547709f780b7/1200x900" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Экскаваторы</h4>
+                    <p>Для рытья котлованов, траншей</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://autogpbl.ru/upload/creonit_automarket/3df/r34eswknhoscl0gywtjmbrrd6shs3wfg.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Погрузчики</h4>
+                    <p>Для погрузки сыпучих материалов</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-autoru-vos/15628906/35593b23fc10eb93f199ee628be371b9/1200x900" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Бульдозеры</h4>
+                    <p>Для планировки площадок</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-block" id="equipment-cargo">
+            <h2>🚛 Грузовая и высотная техника</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-autoru-vos/11387070/4eeb08a7ba7c65ca0901c2a8e320c391/1200x900" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Самосвалы</h4>
+                    <p>Для перевозки сыпучих грузов</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-autoru-vos/5500066/98f910b40c566c200b8d6876b31384e7/1200x900" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Автокраны</h4>
+                    <p>Для подъема тяжелых конструкций</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://spectehar.ru/wp-content/uploads/2020/07/kmu-kamaz-65115-kmu-5-tn-1.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Манипуляторы</h4>
+                    <p>Для погрузки и разгрузки</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-autoru-vos/5396158/408fc9184823c88f8463b8fe042a8387/1200x900" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Автовышки</h4>
+                    <p>Для работ на высоте до 45 м</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-block" id="equipment-features">
+            <h2>📌 Особенности применения</h2>
+            <div class="tip-box">
+                <h4>Совет профессионала</h4>
+                <p>При выборе техники учитывайте размеры участка, подъездные пути и тип грунта</p>
+            </div>
+        </div>
+        
+        <!-- ========== САНТЕХНИКА ========== -->
+        <div class="section-block" id="plumbing-water">
+            <h2>🚰 Системы водоснабжения</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://tverdotop-kotel.ru/wp-content/uploads/1/c/9/1c92b5a446104a137d552746634b080b.jpeg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Центральное водоснабжение</h4>
+                    <p>Подключение к городским сетям</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://dachnik-oz.ru/wp-content/uploads/2025/02/u8474368151_highly_detailed_and_realistic_illustration_of_a_m_be9ce6c8-531d-4780-9ff6-0450f4ba7c6c_3.png" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Автономное водоснабжение</h4>
+                    <p>Скважина, колодец, насосная станция</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://armstroy-nn.ru/upload/medialibrary/835/dkyt8lodflgzggt6oa4ndnz6055i9r3v/vidy_trub_iz_polipropilena_.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Трубы PEX и PPR</h4>
+                    <p>Современные материалы для разводки</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-block" id="plumbing-sewer">
+            <h2>🚽 Системы канализации</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/i?id=c5338332c0a2fb25c5334920547402ef_l-5235567-images-thumbs&n=13" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Центральная канализация</h4>
+                    <p>Подключение к городскому коллектору</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://земляк.рф/wp-content/uploads/2025/10/well_aiup_ggp-kopiya.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Септики и станции биоочистки</h4>
+                    <p>Для частных домов</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://okeandom.ru/files/sposoby-razvodki-vnutrennih-inzhenernyh-setey-v-derevyannom-dome/6dadcad91e13e33d20b6fcb6e7f75deb.jpg" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Внутренняя разводка</h4>
+                    <p>ПВХ трубы, фановый стояк</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-block" id="plumbing-heating">
+            <h2>🔥 Системы отопления</h2>
+            <div class="grid-2">
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-shedevrum/14515781/img_9aec13f97f1d11efb7afc6b74971d426/orig" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Радиаторное отопление</h4>
+                    <p>Классическая схема, биметаллические радиаторы</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://avatars.mds.yandex.net/get-mpic/4322107/2a0000019a58b43aa0b0d9ed50f8dc4d42d3/orig" alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Теплый пол</h4>
+                    <p>Равномерный обогрев, комфорт</p>
+                </div>
+                <div class="info-card">
+                    <div class="card-icon"></div>
+                    <img src="https://thermagent.ru/upload/iblock/242/ejw80j36osko28n6h59quekofwii8ccj.png " alt="Вентилируемый фасад" style="width: 285px; height: auto;">
+                    <h4>Котлы отопления</h4>
+                    <p>Газовые, электрические, твердотопливные</p>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>🏗️ СтройПортал</h4>
+            <p>Информационный портал о строительстве и ремонте</p>
+        </div>
+        <div class="footer-section">
+            <h4>О проекте</h4>
+            <p>Все статьи носят ознакомительный характер</p>
+        </div>
+        <div class="footer-section">
+            <h4>Навигация</h4>
+            <p><a href="index.html">Главная</a></p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 СтройПортал | Строительная энциклопедия</p>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

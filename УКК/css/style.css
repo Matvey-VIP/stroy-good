@@ -1,0 +1,915 @@
+/* ============================================
+   УНИКАЛЬНЫЙ СТРОИТЕЛЬНЫЙ ДИЗАЙН 
+   С 3D-эффектами и стеклянными карточками
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    color: #1e293b;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    position: relative;
+}
+
+/* Текстура бетона на фоне */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.05"><path fill="none" d="M0 0h200v200H0z"/><path fill="%23ffffff" d="M10 10h30v30H10zM50 50h30v30H50zM90 90h30v30H90zM130 130h30v30H130zM170 170h30v30H170zM10 50h30v30H10zM50 90h30v30H50zM90 130h30v30H90zM130 170h30v30H130zM50 10h30v30H50zM90 50h30v30H90zM130 90h30v30H130zM170 130h30v30H170z"/></svg>');
+    background-repeat: repeat;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Подключение шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ========== ОСНОВНАЯ СЕТКА ========== */
+.main-layout {
+    display: flex;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== ЛЕВЫЙ САЙДБАР (СТЕКЛЯННЫЙ) ========== */
+.sidebar {
+    width: 320px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 20px;
+    height: calc(100vh - 40px);
+    overflow-y: auto;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 28px;
+    box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 1.5rem;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #1e293b;
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 10px;
+}
+
+.sidebar-logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-align: center;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.sidebar-logo a {
+    text-decoration: none;
+    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.sidebar-logo span {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ========== МЕНЮ С 3D-ЭФФЕКТОМ ========== */
+.menu-item {
+    margin-bottom: 0.75rem;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.2rem;
+    background: rgba(30, 41, 59, 0.6);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    color: #cbd5e1;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.menu-header:hover {
+    background: rgba(59, 130, 246, 0.2);
+    transform: translateX(6px);
+    border-color: #3b82f6;
+    color: white;
+}
+
+.menu-header.active {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+.menu-arrow {
+    transition: transform 0.3s ease;
+    font-size: 0.7rem;
+}
+
+.menu-header.open .menu-arrow {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding-left: 1rem;
+}
+
+.submenu.open {
+    max-height: 500px;
+}
+
+.submenu-item {
+    display: block;
+    padding: 0.6rem 1rem 0.6rem 2.2rem;
+    margin: 0.3rem 0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.submenu-item:before {
+    content: "▹";
+    position: absolute;
+    left: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    color: #3b82f6;
+}
+
+.submenu-item:hover:before {
+    opacity: 1;
+}
+
+.submenu-item:hover {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    padding-left: 2.5rem;
+}
+
+.submenu-item.active {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+}
+
+/* ========== ОСНОВНОЙ КОНТЕНТ ========== */
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ========== ГЛАВНЫЙ ГЕРОЙ-БАННЕР С 3D ========== */
+.hero {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.6) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 32px;
+    padding: 3.5rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 0 25px 40px -12px rgba(0,0,0,0.4);
+}
+
+.hero:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1600') center/cover no-repeat;
+    opacity: 0.15;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 0%, #94a3b8 50%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: fadeInUp 0.8s ease;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #cbd5e1;
+    animation: fadeInUp 0.8s ease 0.2s backwards;
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== СЕКЦИИ (СТЕКЛЯННЫЕ КАРТОЧКИ) ========== */
+.section-block {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    border-radius: 32px;
+    padding: 2.2rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    scroll-margin-top: 80px;
+}
+
+.section-block:hover {
+    transform: translateY(-6px);
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 25px 40px -12px rgba(0,0,0,0.3);
+}
+
+.section-block h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+    font-weight: 700;
+    border-bottom: 3px solid #3b82f6;
+}
+
+.section-block h3 {
+    font-size: 1.2rem;
+    color: #e2e8f0;
+    margin: 1.5rem 0 1rem;
+    font-weight: 600;
+}
+
+/* ========== СЕТКИ И КАРТОЧКИ ========== */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+/* СТЕКЛЯННЫЕ КАРТОЧКИ */
+.info-card {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(4px);
+    border-radius: 24px;
+    padding: 1.5rem;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    transition: all 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #3b82f6;
+    box-shadow: 0 20px 35px -10px rgba(0,0,0,0.3);
+    background: rgba(30, 41, 59, 0.8);
+}
+
+.info-card h4 {
+    color: #f1f5f9;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.info-card p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+/* Картинки в карточках */
+.card-img-top {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover .card-img-top {
+    transform: scale(1.03);
+}
+
+/* ========== БЛОКИ С КАРТИНКАМИ ========== */
+.block-image {
+    margin: 1.8rem 0;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 35px -10px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.block-image:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 25px 45px -10px rgba(0,0,0,0.4);
+}
+
+.block-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.block-image:hover img {
+    transform: scale(1.03);
+}
+
+.image-caption {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    padding: 0.8rem 1rem;
+    background: rgba(15, 23, 42, 0.8);
+    font-weight: 500;
+    border-top: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.image-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 1.8rem 0;
+}
+
+.image-grid-2 .block-image {
+    margin: 0;
+}
+
+/* ========== СПИСКИ И СТЕПЫ ========== */
+.steps-list {
+    counter-reset: step;
+    list-style: none;
+    padding-left: 0;
+    margin: 1.5rem 0;
+}
+
+.steps-list li {
+    counter-increment: step;
+    padding: 0.8rem 0 0.8rem 3rem;
+    position: relative;
+    background: rgba(30, 41, 59, 0.5);
+    margin: 0.5rem 0;
+    border-radius: 16px;
+    transition: all 0.2s ease;
+    color: #cbd5e1;
+}
+
+.steps-list li:hover {
+    background: rgba(59, 130, 246, 0.2);
+    transform: translateX(8px);
+}
+
+.steps-list li:before {
+    content: counter(step);
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 0.5rem;
+    top: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(59,130,246,0.3);
+}
+
+/* ========== ИНФО-БЛОКИ ========== */
+.tip-box {
+    background: rgba(59, 130, 246, 0.1);
+    border-left: 4px solid #3b82f6;
+    padding: 1.2rem 1.8rem;
+    margin: 1.5rem 0;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.tip-box h4 {
+    color: #60a5fa;
+    margin-bottom: 0.5rem;
+}
+
+.tip-box p {
+    color: #94a3b8;
+}
+
+.warning-box {
+    background: rgba(245, 158, 11, 0.1);
+    border-left: 4px solid #f59e0b;
+    padding: 1.2rem 1.8rem;
+    margin: 1.5rem 0;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.warning-box h4 {
+    color: #fbbf24;
+    margin-bottom: 0.5rem;
+}
+
+.warning-box p {
+    color: #94a3b8;
+}
+
+/* ========== ФУТЕР ========== */
+.footer {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    color: #94a3b8;
+    padding: 3rem 0 1.5rem;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.footer-section h4 {
+    margin-bottom: 1rem;
+    color: #f1f5f9;
+    font-weight: 700;
+}
+
+.footer-section a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-section a:hover {
+    color: #3b82f6;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+@media (max-width: 1000px) {
+    .main-layout {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        position: static;
+        height: auto;
+        max-height: 400px;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero {
+        padding: 2rem;
+    }
+    
+    .section-block {
+        padding: 1.5rem;
+    }
+    
+    .image-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========== ПЛАВАЮЩИЕ ЭЛЕМЕНТЫ ========== */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.floating {
+    animation: float 4s ease-in-out infinite;
+}
+
+
+
+/* ============================================
+   УНИВЕРСАЛЬНЫЕ СХЕМЫ ДЛЯ ВСЕХ РАЗДЕЛОВ
+   ============================================ */
+
+/* Общий контейнер схемы */
+.schema-container {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(8px);
+    border-radius: 28px;
+    padding: 2rem;
+    margin: 1.5rem 0;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.schema-title {
+    text-align: center;
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Вертикальная схема (для большинства разделов) */
+.schema-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.schema-step {
+    display: flex;
+    gap: 1.5rem;
+    position: relative;
+}
+
+.step-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 60px;
+    flex-shrink: 0;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 6px 15px rgba(59, 130, 246, 0.3);
+    z-index: 2;
+}
+
+.step-connector {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(to bottom, #3b82f6, #60a5fa);
+    margin: 0.3rem 0;
+}
+
+.step-card {
+    flex: 1;
+    background: rgba(15, 23, 42, 0.7);
+    border-radius: 20px;
+    padding: 1rem 1.3rem;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    transition: all 0.3s ease;
+    margin-bottom: 0.3rem;
+}
+
+.step-card:hover {
+    transform: translateX(8px);
+    border-color: #3b82f6;
+    background: rgba(30, 41, 59, 0.8);
+    box-shadow: 0 8px 20px -5px rgba(0,0,0,0.2);
+}
+
+.step-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.3rem;
+}
+
+.step-card h4 {
+    font-size: 1rem;
+    color: #ffffff;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+.step-card p {
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.step-tag {
+    display: inline-block;
+    background: rgba(59, 130, 246, 0.15);
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    color: #60a5fa;
+    font-weight: 500;
+}
+
+/* Горизонтальная сетка для карточек (для видов, материалов) */
+.schema-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.schema-card {
+    background: rgba(15, 23, 42, 0.7);
+    border-radius: 20px;
+    padding: 1.3rem;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.schema-card:hover {
+    transform: translateY(-6px);
+    border-color: #3b82f6;
+    background: rgba(30, 41, 59, 0.8);
+}
+
+.schema-card-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+}
+
+.schema-card h4 {
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+.schema-card p {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 700px) {
+    .schema-step {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .step-marker {
+        flex-direction: row;
+        width: auto;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .step-connector {
+        width: 100%;
+        height: 2px;
+        flex: none;
+        margin: 0;
+    }
+    
+    .step-card:hover {
+        transform: translateY(-4px) !important;
+    }
+    
+    .schema-container {
+        padding: 1.2rem;
+    }
+    
+    .schema-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+/* ============================================
+   КРУГЛЫЕ ТОЧКИ СИНИЕ, ТЕКСТ БЕЛЫЙ
+   ============================================ */
+
+/* Полностью скрываем старый текст с эмодзи */
+.menu-header span:first-child {
+    font-size: 0 !important;
+    position: relative !important;
+    display: inline-block !important;
+}
+
+/* Добавляем точку и текст для каждого пункта */
+.menu-header[data-target="facades-sub"] span:first-child::before {
+    content: "●" !important;
+    font-size: 0.9rem !important;
+    color: #3b82f6 !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+.menu-header[data-target="facades-sub"] span:first-child::after {
+    content: " Фасады" !important;
+    font-size: 1rem !important;
+    color: #ffffff !important;
+    position: absolute !important;
+    left: 1.2rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    white-space: nowrap !important;
+}
+
+.menu-header[data-target="roofs-sub"] span:first-child::before {
+    content: "●" !important;
+    font-size: 0.9rem !important;
+    color: #3b82f6 !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+.menu-header[data-target="roofs-sub"] span:first-child::after {
+    content: " Крыши" !important;
+    font-size: 1rem !important;
+    color: #ffffff !important;
+    position: absolute !important;
+    left: 1.2rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    white-space: nowrap !important;
+}
+
+.menu-header[data-target="electric-sub"] span:first-child::before {
+    content: "●" !important;
+    font-size: 0.9rem !important;
+    color: #3b82f6 !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+.menu-header[data-target="electric-sub"] span:first-child::after {
+    content: " Электрика" !important;
+    font-size: 1rem !important;
+    color: #ffffff !important;
+    position: absolute !important;
+    left: 1.2rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    white-space: nowrap !important;
+}
+
+.menu-header[data-target="foundation-sub"] span:first-child::before {
+    content: "●" !important;
+    font-size: 0.9rem !important;
+    color: #3b82f6 !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+.menu-header[data-target="foundation-sub"] span:first-child::after {
+    content: " Фундамент" !important;
+    font-size: 1rem !important;
+    color: #ffffff !important;
+    position: absolute !important;
+    left: 1.2rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    white-space: nowrap !important;
+}
+
+.menu-header[data-target="fences-sub"] span:first-child::before {
+    content: "●" !important;
+    font-size: 0.9rem !important;
+    color: #3b82f6 !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+.menu-header[data-target="fences-sub"] span:first-child::after {
+    content: " Заборы / Навесы" !important;
+    font-size: 1rem !important;
+    color: #ffffff !important;
+    position: absolute !important;
+    left: 1.2rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    white-space: nowrap !important;
+}
+
+.menu-header[data-target="equipment-sub"] span:first-child::before {
+    content: "●" !important;
+    font-size: 0.9rem !important;
+    color: #3b82f6 !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+.menu-header[data-target="equipment-sub"] span:first-child::after {
+    content: " Спецтехника" !important;
+    font-size: 1rem !important;
+    color: #ffffff !important;
+    position: absolute !important;
+    left: 1.2rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    white-space: nowrap !important;
+}
+
+.menu-header[data-target="plumbing-sub"] span:first-child::before {
+    content: "●" !important;
+    font-size: 0.9rem !important;
+    color: #3b82f6 !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+.menu-header[data-target="plumbing-sub"] span:first-child::after {
+    content: " Сантехника" !important;
+    font-size: 1rem !important;
+    color: #ffffff !important;
+    position: absolute !important;
+    left: 1.2rem !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    white-space: nowrap !important;
+}
+
+/* При наведении - точка светится */
+.menu-header:hover span:first-child::before {
+    text-shadow: 0 0 4px #3b82f6 !important;
+}
+
+/* Активный пункт - точка светится сильнее, текст жирный */
+.menu-header.active span:first-child::before {
+    text-shadow: 0 0 6px #3b82f6 !important;
+}
+.menu-header.active span:first-child::after {
+    font-weight: 700 !important;
+}
+
+
+
